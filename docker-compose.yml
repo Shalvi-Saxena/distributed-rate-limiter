@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: rate-limiter-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rate-limiter:
+    build: .
+    container_name: rate-limiter-app
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      RATE_LIMIT: 100
+      WINDOW_SIZE: 60
+    depends_on:
+      redis:
+        condition: service_healthy

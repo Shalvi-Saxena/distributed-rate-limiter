@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.shalvi.ratelimiter.grpc";
+option java_outer_classname = "RateLimiterProto";
+
+package ratelimiter;
+
+service RateLimiterService {
+  rpc CheckRateLimit (RateLimitRequest) returns (RateLimitResponse);
+}
+
+message RateLimitRequest {
+  string client_id = 1;
+  string endpoint  = 2;
+}
+
+message RateLimitResponse {
+  bool   allowed        = 1;
+  int64  remaining      = 2;
+  int64  reset_at_epoch = 3;
+  string message        = 4;
+}

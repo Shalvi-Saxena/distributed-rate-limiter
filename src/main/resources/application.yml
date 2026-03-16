@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: distributed-rate-limiter
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+grpc:
+  server:
+    port: 9090
+
+rate-limiter:
+  limit: ${RATE_LIMIT:100}
+  window-size-seconds: ${WINDOW_SIZE:60}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
